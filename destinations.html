@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ceylon Trails - Discover Sri Lanka</title>
+    <meta name="description"
+        content="Explore the best travel destinations in Sri Lanka. From the misty mountains of Ella to the golden beaches of Galle.">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#0ea5e9',
+                        secondary: '#64748b',
+                        dark: '#0f172a',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Leaflet Map -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+</head>
+
+<body class="bg-slate-900 text-slate-100 antialiased selection:bg-sky-500 selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300 glass" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center gap-3 cursor-pointer"
+                    onclick="window.location.href='index.html'">
+                    <!-- Custom SVG Logo -->
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"
+                        class="drop-shadow-lg filter hover:scale-110 transition-transform duration-300">
+                        <defs>
+                            <linearGradient id="logoGradient2" x1="0" y1="0" x2="40" y2="40"
+                                gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#0ea5e9" />
+                                <stop offset="100%" stop-color="#10b981" />
+                            </linearGradient>
+                        </defs>
+                        <!-- Stylized Pin Shape -->
+                        <path
+                            d="M20 2C11.1634 2 4 9.16344 4 18C4 28 20 40 20 40C20 40 36 28 36 18C36 9.16344 28.8366 2 20 2Z"
+                            fill="url(#logoGradient2)" />
+                        <!-- Inner White Circle for Contrast -->
+                        <circle cx="20" cy="18" r="8" fill="rgba(255,255,255,0.2)" />
+                        <!-- Leaf/Mountain Abstract Icon inside -->
+                        <path d="M20 10C20 10 24 16 26 18C28 20 26 24 22 24H18C14 24 12 20 14 18C16 16 20 10 20 10Z"
+                            fill="white" />
+                    </svg>
+                    <span class="font-bold text-2xl tracking-tight text-gradient">Ceylon Trails</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html"
+                            class="hover:text-sky-400 transition px-3 py-2 rounded-md text-sm font-medium">Home</a>
+
+                        <!-- Destinations Dropdown -->
+                        <div class="relative inline-block text-left group">
+                            <button
+                                class="hover:text-sky-400 transition px-3 py-2 rounded-md text-sm font-medium inline-flex items-center gap-1 group-hover:text-sky-400">
+                                <a href="destinations.html">Destinations</a>
+                                <i
+                                    class="fa-solid fa-chevron-down text-xs ml-1 transition-transform group-hover:rotate-180"></i>
+                            </button>
+                            <!-- Dropdown Menu -->
+                            <div
+                                class="absolute left-0 mt-0 w-56 rounded-xl shadow-lg bg-slate-800 ring-1 ring-black ring-opacity-5 focus:outline-none opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform origin-top-left z-50 overflow-hidden border border-slate-700">
+                                <div class="py-1">
+                                    <a href="destinations.html?search=Central"
+                                        class="block px-4 py-3 text-sm text-slate-300 hover:bg-slate-700 hover:text-white border-b border-slate-700/50">Central
+                                        Province</a>
+                                    <a href="destinations.html?search=Uva"
+                                        class="block px-4 py-3 text-sm text-slate-300 hover:bg-slate-700 hover:text-white border-b border-slate-700/50">Uva
+                                        Province</a>
+                                    <a href="destinations.html?search=Southern"
+                                        class="block px-4 py-3 text-sm text-slate-300 hover:bg-slate-700 hover:text-white border-b border-slate-700/50">Southern
+                                        Province</a>
+                                    <a href="destinations.html?search=Western"
+                                        class="block px-4 py-3 text-sm text-slate-300 hover:bg-slate-700 hover:text-white border-b border-slate-700/50">Western
+                                        Province</a>
+                                    <a href="destinations.html?search=Northern"
+                                        class="block px-4 py-3 text-sm text-slate-300 hover:bg-slate-700 hover:text-white border-b border-slate-700/50">Northern
+                                        Province</a>
+                                    <a href="destinations.html?search=Eastern"
+                                        class="block px-4 py-3 text-sm text-slate-300 hover:bg-slate-700 hover:text-white border-b border-slate-700/50">Eastern
+                                        Province</a>
+                                    <a href="destinations.html?search=Sabaragamuwa"
+                                        class="block px-4 py-3 text-sm text-slate-300 hover:bg-slate-700 hover:text-white">Sabaragamuwa
+                                        Province</a>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="#about"
+                            class="hover:text-sky-400 transition px-3 py-2 rounded-md text-sm font-medium">About</a>
+                        <a href="#contact"
+                            class="hover:text-sky-400 transition px-3 py-2 rounded-md text-sm font-medium">Contact</a>
+                    </div>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="flex md:hidden">
+                    <button type="button" class="text-gray-300 hover:text-white focus:outline-none"
+                        onclick="toggleMobileMenu()">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden glass" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#" class="block px-3 py-2 rounded-md text-base font-medium hover:text-sky-400">Home</a>
+                <a href="#destinations"
+                    class="block px-3 py-2 rounded-md text-base font-medium hover:text-sky-400">Destinations</a>
+                <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium hover:text-sky-400">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="relative py-24 bg-slate-900 flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0 opacity-40">
+            <img src="images/hero.png" alt="Sri Lanka Landscape" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/50 to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4" data-aos="fade-down">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4 text-white">Explore <span class="text-gradient">Sri
+                    Lanka</span></h1>
+            <p class="text-slate-400 text-lg max-w-2xl mx-auto">Find your next adventure from our curated list of
+                destinations across the island.</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20" id="destinations">
+
+        <div class="text-center mb-16" data-aos="fade-up">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">Popular Destinations</h2>
+            <div class="w-24 h-1 bg-sky-500 mx-auto rounded-full mb-6"></div>
+            <p class="text-slate-400 max-w-xl mx-auto mb-10">Explore Sri Lanka by province. Select a region below to
+                filter
+                the amazing places you can visit.</p>
+
+            <!-- Search Bar -->
+            <div class="max-w-xl mx-auto relative group">
+                <input type="text" id="searchInput" placeholder="Search for places (e.g., 'Ella', 'Beach', 'Temple')..."
+                    class="w-full glass bg-slate-800/50 border border-slate-600 rounded-full py-4 pl-14 pr-6 text-white placeholder-slate-400 focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-all text-lg shadow-lg">
+                <i
+                    class="fa-solid fa-search absolute left-6 top-1/2 transform -translate-y-1/2 text-slate-400 text-xl group-focus-within:text-sky-500 transition-colors"></i>
+            </div>
+        </div>
+
+        <div class="lg:grid lg:grid-cols-3 gap-8 relative items-start">
+
+            <!-- Destinations Container (Scrollable) -->
+            <div id="destinations-container" class="lg:col-span-2 space-y-16">
+                <!-- Province Sections will be injected by JS -->
+            </div>
+
+            <!-- Map Container (Sticky) -->
+            <div class="hidden lg:block lg:col-span-1 h-[calc(100vh-100px)] sticky top-24">
+                <div id="map"
+                    class="w-full h-full rounded-2xl border border-slate-700/50 shadow-2xl overflow-hidden glass z-0">
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 border-t border-slate-800 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <!-- Custom SVG Logo (Footer) -->
+                        <svg width="32" height="32" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M20 2C11.1634 2 4 9.16344 4 18C4 28 20 40 20 40C20 40 36 28 36 18C36 9.16344 28.8366 2 20 2Z"
+                                fill="url(#logoGradient2)" />
+                            <circle cx="20" cy="18" r="8" fill="rgba(255,255,255,0.2)" />
+                            <path d="M20 10C20 10 24 16 26 18C28 20 26 24 22 24H18C14 24 12 20 14 18C16 16 20 10 20 10Z"
+                                fill="white" />
+                        </svg>
+                        <span class="font-bold text-2xl tracking-tight">Ceylon Trails</span>
+                    </div>
+                    <p class="text-slate-400 leading-relaxed">
+                        Helping travelers discover the hidden gems and popular wonders of Sri Lanka. Your ultimate guide
+                        to the island.
+                    </p>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg mb-6 text-white">Quick Links</h3>
+                    <ul class="space-y-4 text-slate-400">
+                        <li><a href="#" class="hover:text-sky-400 transition">Home</a></li>
+                        <li><a href="#destinations" class="hover:text-sky-400 transition">Destinations</a></li>
+                        <li><a href="#" class="hover:text-sky-400 transition">Travel Tips</a></li>
+                        <li><a href="#" class="hover:text-sky-400 transition">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg mb-6 text-white">Contact</h3>
+                    <ul class="space-y-4 text-slate-400">
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-sky-500"></i> info@ceylontrails.lk
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-sky-500"></i> +94 11 234 5678
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-map-pin text-sky-500"></i> Colombo, Sri Lanka
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 pt-8 text-center text-slate-500 text-sm">
+                <p>&copy; 2026 Ceylon Trails. All rights reserved. Created with ❤️ for Sri Lanka.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+    </script>
+</body>
+
+</html>
